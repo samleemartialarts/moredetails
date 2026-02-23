@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Sam Lee International Martial Arts Academy</title>
+    <style>
+        /* Reset default margins and padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        .nav-as-list {
+            position: sticky;
+            top: 5px;
+            z-index: 100;
+            background: #f2f2f2;
+            /* fallback background behind links */
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-as-list .nav-link {
+            background: none !important;
+            border: none !important;
+            font-size: 1rem !important;
+            font-weight: 600 !important;
+            color: inherit !important;
+        }
+
+        .navbar-collapse .nav-link {
+            margin-top: 0.5rem;
+            /* space between stacked links */
+        }
+
+        .nav-as-list .nav-link,
+        .nav-as-list .nav-link:link,
+        .nav-as-list .nav-link:visited {
+            background-color: #a3b09a !important;
+            /* change per link */
+            color: white !important;
+            padding: 1rem !important;
+            text-align: center !important;
+            border-radius: 1.5rem !important;
+            box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08) !important;
+            display: block !important;
+            text-decoration: none !important;
+        }
+
+        .nav-as-list .nav-link[href="#qi-gong"] {
+            background-color: #373446 !important;
+            color: white !important;
+            padding: 1rem !important;
+            text-align: center !important;
+            border-radius: 1.5rem !important;
+            box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08) !important;
+            display: block !important;
+        }
+
+        /* Kung Fu link */
+        .nav-as-list .nav-link[href="#kung-fu"] {
+            background-color: #42070e !important;
+            color: white !important;
+            padding: 1rem !important;
+            text-align: center !important;
+            border-radius: 1.5rem !important;
+            box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08) !important;
+            display: block !important;
+        }
+
+        /* Back to top */
+        .nav-as-list #back-to-top {
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08);
+            background-color: #555;
+        }
+
+
+        /* Individual colors matching h3s */
+        .nav-as-list .nav-link[href="#tai-chi"] {
+            background-color: #a3b19a;
+        }
+
+        .nav-as-list .nav-link[href="#qi-gong"] {
+            background-color: #373446;
+        }
+
+        .nav-as-list .nav-link[href="#kung-fu"] {
+            background-color: #42070e;
+        }
+
+
+        #tai-chi,
+        #qi-gong,
+        #kung-fu {
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08);
+        }
+
+        #tai-chi {
+            background-color: #a3b19a;
+        }
+
+        #qi-gong {
+            background-color: #373446;
+        }
+
+        #kung-fu {
+            background-color: #83303b;;
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 2.5rem;
+            display: none;
+            /* hidden by default */
+            padding: 0.75rem 1rem;
+            background: #373446;
+            /* match nav/header style */
+            color: white;
+            border-radius: 1rem;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08);
+            z-index: 100;
+        }
+
+        /* Show button when page is scrolled down using :target hack */
+        body:not(:root) #back-to-top {
+            display: block;
+        }
+
+        /* Optional hover effect */
+        #back-to-top:hover {
+            opacity: 0.8;
+        }
+
+        body {
+            /* font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; */
+            font-family: Arial, Helvetica, sans-serif;
+
+            line-height: 1.8;
+            /* background: #f5f5f5; */
+            background-color: #a3b19a;
+
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            min-width: 350px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .banner {
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: .25em;
+            color: #2c3e50;
+            padding: 1em;
+            background: #373446;
+            color: #f2f2f2;
+        }
+
+        #sifu {
+            width: 12vw;
+            max-width: 9rem;
+            min-width: 5rem;
+            height: auto;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            /* font-size: clamp(1rem, 2.5vw, 2rem); */
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+            color: #34495e;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin-top: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+
+        .carousel-indicators [data-bs-target] {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        p {
+            margin-bottom: 1.2em;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 1.2em;
+        }
+
+        li {
+            margin-bottom: 0.6em;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #eee;
+            margin: 40px 0;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+
+        .shamrock {
+            color: #27ae60;
+        }
+
+        .academy-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 576px) {
+            .academy-title {
+                font-size: 0.9rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="container-fluid banner">
+            <a class="navbar-brand d-flex align-items-center justify-content-center" href="#">
+
+                <!-- Image (hidden below sm) -->
+                <img src="./images/sifu_pic_background_removed.png" class="d-none d-sm-block img-fluid"
+                    style="max-height:120px; height:100%; width:auto;" alt="Logo">
+
+                <!-- Title wrapper -->
+                <div class="d-flex flex-column justify-content-center text-center">
+                    <div class="d-flex flex-wrap justify-content-center fw-semibold academy-title">
+                        <span class="mx-1">Sam Lee</span>
+                        <span class="mx-1">International</span>
+                        <span class="mx-1">Martial Arts</span>
+                        <span class="mx-1">Academy</span>
+                    </div>
+                </div>
+
+            </a>
+        </div>
+
+        <nav class="navbar navbar-expand-sm bg-light">
+            <div class="container-fluid">
+
+                <!-- Hamburger toggler -->
+                <button class="navbar-toggler mb-1" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+                    aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Collapsible links -->
+                <div class="collapse navbar-collapse" id="navLinks">
+                    <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
+                        <li class="nav-item"><a class="nav-link" href="#tai-chi"
+                                style="background-color:#a3b19a; color:white; padding:1rem; text-align:center; border-radius:1.5rem; box-shadow:0 6px 18px rgba(18,18,18,0.08); margin-left: 1rem; display:block;">Tai
+                                Chi</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#qi-gong"
+                                style="background-color:#373446; color:white; padding:1rem; text-align:center; border-radius:1.5rem; box-shadow:0 6px 18px rgba(18,18,18,0.08); margin-left: 1rem; display:block;">Qi
+                                Gong</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#kung-fu"
+                                style="background-color:#83303b; color:white; padding:1rem; text-align:center; border-radius:1.5rem; box-shadow:0 6px 18px rgba(18,18,18,0.08); margin-left: 1rem; display:block;">Kung
+                                Fu</a></li>
+                    </ul>
+                    <a id="back-to-top" class="nav-link ms-3" href="#top">Back to Top</a>
+                </div>
+
+            </div>
+        </nav>
+        <div id="carouselExampleFade" class="carousel slide carousel-fade">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="./images/vlcsnap-2024-02-08-18h43m04s595.png" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/vlcsnap-2024-02-08-18h32m59s835.png" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/vlcsnap-2024-02-08-18h40m47s796.png" class="d-block w-100" alt="...">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        <p>The Academy is best described as a continuation of the
+            teaching and practice of Grandmaster Sam Lee, with a mission to continue the transmission
+            of the knowledge, skill and compassion handed-down by him whilst preserving the highest respect
+            he held for the traditional methods.</p>
+
+        <p> Like the symbol of Ireland and St. Patrick - the shamrock <span class="shamrock">☘️</span>- Sifu Lee's
+            practice was a triad of
+            Tai Chi, Qi Gong and Choy Lay Fut (Kung-fu).</p>
+
+        <p>Primarily the focus is on people and community but also the self by way of
+            self-cultivation, strengthening the body, health improvement and learning
+            martial arts. A core focus is the preservation of the quality of practice of these skills as
+            correctness of the techniques yield better results.</p>
+
+        <p>Practice and teaching also focuses on the self, internal energy, and health through learning classical
+            open-hand and
+            weapons forms. Underpinning the practice is the desire to promote the style and culture of these martial
+            arts.</p>
+
+        <hr>
+
+        <h3 id="tai-chi">Wu Style Tai Chi</h3>
+
+        <p>Following from Sifu Lee's teaching and practice his students now specializing in the traditional methods
+            and old long-forms of the Wu style Tai Chi Chuan,
+            It is a very traditional style characterised by the strong spirit it generates.
+            Wu tai chi promotes natural energy flow, physical and mental balances.
+            Wu Tai Chi builds up the body muscle while the training is aimed at relaxation and concentrates on body
+            coordination, that is achieved through improved blood circulation and energy flow.</p>
+
+        <p>Wu Tai Chi is easy to learn. It is very calming and restorative to the body. It is excellent for dealing with
+            stress, increasing energy and helps to detoxify the body through the gentle massage of the kidneys and other
+            vital organs. Regular practice leads to an increased sense of well-being and a clear, healthy complexion. It
+            is extremely useful in rehabilitation as the movements are slow, gentle and open up the joints, bringing
+            increased blood flow, Qi and nutrients to all parts of the body.</p>
+
+        <hr>
+
+        <h3 id="qi-gong">Qi Gong</h3>
+
+        <p>Through Qi Gong we start to become aware of the relationship between our consciousness (the self) and the Qi
+            that gives us physical form and animates us.
+            We build up an internal awareness and sensitivity that allows us to tune into our body and internal energy.
+            In Sifu Lee's Qi Gong the very first postural alignment is designed to open a connection to spirit by
+            “raising our spirit”. This informs all subsequent actions. Therefore rather than willing energy to move we
+            intend it to move through a harmonious relationship with our spiritual self.</p>
+
+        <p><strong>You can learn how to:</strong></p>
+        <ul>
+            <li>Tune up your Qi</li>
+            <li>Function your Qi</li>
+            <li>Move your Qi</li>
+            <li>Build up your energy system</li>
+        </ul>
+
+        <p>With dedicated practice over time: a practitioner can come to see that energy follows intent. Developing the
+            intent is key in this.
+            It is used for self-cultivation, self-healing the body and well-being.</p>
+
+        <p>An example of a core practice one could expect to learn would be the Eight Brocade Qi Gong, among others.</p>
+
+        <hr>
+
+        <h3 id="kung-fu">Choy Lay Fut</h3>
+
+        <p>Sifu Lee was a student of the late Grand-master Lee Koon-Hung, 5th generation Choy Lay Fut Kung Fu.
+            The first ever Hong Sing Koon was founded in 1839.
+            There are many branches of Hong Sing Choy Lay Fut Kung-Fu.</p>
+
+        <p>Choy Lay Fut came about in a time of political up-heaval and revolution and was developed to fight
+            multiple opponents at one time. It combines nimble footwork with devastating sweeping strikes.
+            It is recognised for it's signature 'Sau Choy' and 'Chop Choy' strikes.
+            The practice trains a combination of hardness and softness taking advantage of angled strikes and sweeping
+            motions.</p>
+        <style>
+            footer {
+                text-align: center;
+                padding: 0.5rem;
+                background-color: #373446;
+                color: #f2f2f2;
+                ;
+                font-size: 0.8rem;
+                font-weight: lighter;
+                border-top-left-radius: 1rem;
+                border-top-right-radius: 1rem;
+                box-shadow: 0 -4px 12px rgba(18, 18, 18, 0.08);
+                margin-top: 2rem;
+                margin-bottom: 15rem;
+            }
+        </style>
+
+        <footer>
+            &copy; 2025. Sam Lee International Martial Arts Academy.
+            <p></p>
+            <p>
+                All rights reserved. Name, logo, colors, media and content
+                are the property of Sam Lee International Martial Arts Academy
+                and protected under Irish and EU copyright and trademark law.
+            </p>
+            <p>Unauthorized use prohibited.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
